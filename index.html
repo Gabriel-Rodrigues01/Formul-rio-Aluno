@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.9.3/tsparticles.bundle.min.js"></script>
+    
+    <title>DevTech Academy - Alunos</title>
+</head>
+<body>
+
+    <div id="tsparticles"></div>
+
+    <div class="container">
+        <h1>Gerenciamento de Alunos</h1>
+
+        <h2>Cadastrar Aluno</h2>
+        <form id="form-aluno">
+            <input type="hidden" id="indice-edicao">
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" required>
+            </div>
+            <div class="form-group">
+                <label for="idade">Idade:</label>
+                <input type="number" id="idade" required>
+            </div>
+            <div class="form-group">
+                <label for="curso">Curso:</label>
+                <select id="curso" required>
+                    <option value="">Selecione...</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Python">Python</option>
+                    <option value="Java">Java</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="nota">Nota Final:</label>
+                <input type="number" id="nota" step="0.1" min="0" max="10" required>
+            </div>
+            <button type="submit" id="btn-salvar" class="btn-salvar">Salvar</button>
+        </form>
+
+        <h2>Alunos Cadastrados</h2>
+        <div class="tabela-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Idade</th>
+                        <th>Curso</th>
+                        <th>Nota Final</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-corpo">
+                    </tbody>
+            </table>
+        </div>
+
+        <h2>Relatórios</h2>
+        <div class="relatorios-botoes">
+            <button id="btn-aprovados">Listar Aprovados</button>
+            <button id="btn-media-notas">Média das Notas</button>
+            <button id="btn-media-idades">Média das Idades</button>
+            <button id="btn-ordem-alfabetica">Nomes (A-Z)</button>
+            <button id="btn-alunos-curso">Alunos por Curso</button>
+        </div>
+
+        <h3>Resultados:</h3>
+        <div id="relatorios-resultado">
+            (Clique em um botão de relatório)
+        </div>
+    </div> <div id="mascote-container">
+        <img id="mascote-img" alt="Mascote Dev Danda">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

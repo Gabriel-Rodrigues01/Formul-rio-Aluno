@@ -1,0 +1,126 @@
+/* --- GLOBAIS E LAYOUT --- */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+    overflow-x: hidden; 
+
+    /* --- MUDANÇA 1: Fundo em Gradiente Animado --- */
+    /* Usando a paleta escura que você gostou */
+    background: linear-gradient(135deg, #1a1a2e, #1f2a40, #2a1a3e);
+    background-size: 400% 400%; /* Gradiente gigante para a animação */
+    animation: gradientShift 20s ease infinite; /* 20s para ser "sereno" */
+}
+
+/* --- MUDANÇA 2: Animação do Gradiente --- */
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- MUDANÇA 3: Substituir a animação antiga --- */
+
+/* REMOVA ISSO:
+#animated-background { ... }
+.bubble { ... }
+*/
+
+/* ADICIONE ISSO: Container do tsParticles */
+#tsparticles {
+    position: fixed; /* Fica fixo, atrás de tudo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Joga para trás do .container */
+}
+/* --- FIM DA MUDANÇA 3 --- */
+
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    position: relative; 
+    z-index: 1; /* Garante que o CRUD fique NA FRENTE das partículas */
+}
+
+/* --- (Restante do CSS) --- */
+/* (Nenhuma mudança no formulário, tabela, mascote, etc.) */
+h1, h2, h3 {
+    color: #2c3e50;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+input[type="text"], input[type="number"], select {
+    width: 100%; padding: 10px; border: 1px solid #ccc;
+    border-radius: 4px; box-sizing: border-box; font-size: 1rem;
+}
+.btn-salvar {
+    width: 100%; padding: 12px; background-color: #27ae60; color: white;
+    border: none; border-radius: 4px; cursor: pointer; font-size: 1.1rem;
+    font-weight: 600; transition: background-color 0.3s ease;
+}
+.btn-salvar:hover { background-color: #219150; }
+.tabela-wrapper { overflow-x: auto; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: middle; }
+thead { background-color: #ecf0f1; color: #2c3e50; }
+tbody tr:nth-child(even) { background-color: #f9f9f9; }
+tbody tr:hover { background-color: #f1f1f1; }
+.aluno-reprovado { background-color: #ffdddd !important; color: #a00; }
+.btn-editar, .btn-excluir {
+    padding: 6px 10px; border: none; border-radius: 4px; color: white;
+    cursor: pointer; margin-right: 5px; transition: opacity 0.3s ease;
+}
+.btn-editar { background-color: #3498db; }
+.btn-excluir { background-color: #e74c3c; }
+.btn-editar:hover, .btn-excluir:hover { opacity: 0.8; }
+.relatorios-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.relatorios-botoes button {
+    padding: 8px 12px; background-color: #7f8c8d; color: white; border: none;
+    border-radius: 4px; cursor: pointer; transition: background-color 0.3s ease;
+}
+.relatorios-botoes button:hover { background-color: #6c7a7b; }
+#relatorios-resultado {
+    background-color: #f9f9f9; padding: 15px; border: 1px dashed #ccc;
+    border-radius: 4px; min-height: 50px; line-height: 1.6;
+}
+#relatorios-resultado ul { padding-left: 20px; }
+
+#mascote-container {
+    position: fixed; 
+    bottom: 20px;    
+    right: 20px;     
+    z-index: 10;     
+    width: 150px;    
+    height: 150px;   
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+#mascote-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+#mascote-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media (max-width: 600px) {
+    #mascote-container {
+        width: 100px;
+        height: 100px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
